@@ -1,0 +1,27 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: payment-gateway
+  datasource:
+    url: jdbc:h2:mem:gatewaydb;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+webhook:
+  retry:
+    max-attempts: 4
+    base-delay-seconds: 5
+    poll-interval-ms: 3000
+  default-target-url: http://localhost:8080/api/webhooks/payments
+  default-secret: dev-webhook-secret-123
